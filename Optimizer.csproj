@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Only needed if you build the DLL yourself in Visual Studio.
+    Pulsar's development folder compiles the .cs files on its own.
+
+    Check these two paths match your PC:
+      Bin64      = your Space Engineers Bin64 folder
+      HarmonyDll = any copy of 0Harmony.dll (Pulsar ships one; your old
+                   Plugin Loader install on D: also has one)
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>Optimizer</AssemblyName>
+    <RootNamespace>Optimizer</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Bin64>F:\SteamLibrary\steamapps\common\SpaceEngineers\Bin64</Bin64>
+    <HarmonyDll>D:\SteamLibrary\steamapps\common\SpaceEngineers\Bin64\0Harmony.dll</HarmonyDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony"><HintPath>$(HarmonyDll)</HintPath><Private>false</Private></Reference>
+    <Reference Include="Sandbox.Game"><HintPath>$(Bin64)\Sandbox.Game.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Sandbox.Common"><HintPath>$(Bin64)\Sandbox.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SpaceEngineers.Game"><HintPath>$(Bin64)\SpaceEngineers.Game.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="HavokWrapper"><HintPath>$(Bin64)\HavokWrapper.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VRage"><HintPath>$(Bin64)\VRage.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VRage.Game"><HintPath>$(Bin64)\VRage.Game.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VRage.Library"><HintPath>$(Bin64)\VRage.Library.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VRage.Math"><HintPath>$(Bin64)\VRage.Math.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VRage.Network"><HintPath>$(Bin64)\VRage.Network.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>
