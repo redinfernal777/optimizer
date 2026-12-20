@@ -13,12 +13,12 @@ namespace Optimizer
         // Physics solver iterations per microstep. Game default and minimum: 8.
         // 6 = noticeably cheaper, joints barely softer. 4 = much cheaper,
         // mechs may sag or wobble a little. 0 = keep the game's value.
-        public int SolverIterations = 5;
+        public int SolverIterations = 6;
 
         // Solver microsteps per physics frame. Game default: 2.
         // 1 halves solver work again but makes joints clearly softer.
         // 0 = keep the game's value.
-        public int SolverMicrosteps = 1;
+        public int SolverMicrosteps = 2;
 
         // Multiplies how many frames pass between network updates for
         // anything farther than 20 m from a player. 1.0 = game default.
