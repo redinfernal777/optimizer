@@ -24,7 +24,8 @@ namespace Optimizer
 {
     // In-game profiler. "/optimizer profile [seconds]" measures what the game
     // spends its simulation time on and writes a report to
-    //   %AppData%\SpaceEngineers\Optimizer_profile_<date>_<time>.txt
+    //   <game user data folder>\Optimizer_profile_<date>_<time>.txt
+    //   (normally %AppData%\SpaceEngineers)
     //
     // It measures:
     //  - the whole simulation frame (MySession.Update), the physics step
@@ -351,7 +352,11 @@ namespace Optimizer
             sb.AppendLine();
             AppendDetails(sb, f);
 
-            string dir = Path.GetDirectoryName(OptimizerConfig.FilePath);
+            string dir = OptimizerConfig.DataFolder;
+
+            if(dir == null)
+                throw new InvalidOperationException("the game's user data folder is not set up");
+
             string path = Path.Combine(dir, "Optimizer_profile_" + startedAt.ToString("yyyyMMdd_HHmmss") + ".txt");
             File.WriteAllText(path, sb.ToString());
             return path;

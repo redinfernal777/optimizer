@@ -22,7 +22,8 @@ namespace Optimizer
     //  5. Self-collision:  (optional) parts of the same mech stop colliding
     //     with each other.
     //
-    // Settings: %AppData%\SpaceEngineers\Optimizer.ini (created on first run).
+    // Settings: Optimizer.ini in the game's user data folder (normally
+    // %AppData%\SpaceEngineers), created on first run.
     public class Plugin : IPlugin
     {
         public const string Name = "Optimizer";

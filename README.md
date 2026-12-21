@@ -4,7 +4,7 @@ A [Pulsar](https://github.com/SpaceGT/Pulsar) plugin for Space Engineers that im
 
 ## What it does
 
-- **Lighter physics solver:** 5 solver iterations and 1 microstep instead of the game's forced 8 and 2.
+- **Lighter physics solver:** 6 solver iterations instead of the game's forced 8 (microsteps stay at the game's 2).
 - **No collisions between parts of the same mech:** grids linked by rotors, hinges or pistons stop colliding with each other.
 - **Fewer network updates (host only):**
   - Subgrids on rotors, hinges and pistons send their position half as often.
@@ -12,7 +12,7 @@ A [Pulsar](https://github.com/SpaceGT/Pulsar) plugin for Space Engineers that im
   - Objects more than 20 m from a player are sent to that player less often.
 - **Built-in profiler:** type `/optimizer profile` in chat to see what slows your world down.
 
-In tests on a 90,000-block mech build, sim speed went from 0.55 to about 0.71.
+In tests on a 90,000-block mech build, sim speed went from 0.55 to about 0.62–0.71, depending on the solver settings.
 
 ## Install
 
@@ -31,11 +31,11 @@ In tests on a 90,000-block mech build, sim speed went from 0.55 to about 0.71.
 | Command | What it does |
 |---|---|
 | `/optimizer` | Network numbers (host only) |
-| `/optimizer profile` | Measures for 30 s (or `/optimizer profile 60` for 60 s) and saves a report to `%AppData%\SpaceEngineers\Optimizer_profile_*.txt` |
+| `/optimizer profile` | Measures for 30 s (or `/optimizer profile 60` for 60 s) and saves a report as `Optimizer_profile_*.txt` in the game's user data folder |
 
 ## Settings
 
-`%AppData%\SpaceEngineers\Optimizer.ini` is created on first run with the tested defaults. You don't need to change anything. Restart the game after editing it. To turn the plugin off, set `Enabled=false`.
+`Optimizer.ini` is created on first run in the game's user data folder (the folder with your saves and logs, normally `%AppData%\SpaceEngineers`), with the tested defaults. You don't need to change anything. Restart the game after editing it. To turn the plugin off, set `Enabled=false`.
 
 ## Multiplayer
 

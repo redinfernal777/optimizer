@@ -2,7 +2,7 @@ using VRage.Utils;
 
 namespace Optimizer
 {
-    // Lines go to the normal game log: %AppData%\SpaceEngineers\SpaceEngineers_*.log
+    // Lines go to the normal game log (SpaceEngineers_*.log in the game's user data folder).
     static class Log
     {
         public static void Info(string message)

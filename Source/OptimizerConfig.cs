@@ -66,14 +66,25 @@ namespace Optimizer
         // Type /optimizer in chat for the same numbers any time.
         public int StatsLogSeconds = 0;
 
+        // The game's own user data folder (MyFileSystem.UserDataPath), which
+        // is where the game keeps its saves, logs and settings. On a normal
+        // install that is %AppData%\SpaceEngineers; the game decides, not us.
+        // Null while the game hasn't set it up yet.
+        public static string DataFolder
+        {
+            get
+            {
+                string dir = VRage.FileSystem.MyFileSystem.UserDataPath;
+                return string.IsNullOrEmpty(dir) ? null : dir;
+            }
+        }
+
         public static string FilePath
         {
             get
             {
-                return Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    "SpaceEngineers",
-                    "Optimizer.ini");
+                string dir = DataFolder;
+                return dir == null ? null : Path.Combine(dir, "Optimizer.ini");
             }
         }
 
@@ -94,6 +105,13 @@ namespace Optimizer
         {
             var cfg = new OptimizerConfig();
             string path = FilePath;
+
+            if(path == null)
+            {
+                Log.Error("the game's user data folder is not set up yet; using default settings.");
+                cfg.Clamp();
+                return cfg;
+            }
 
             try
             {
