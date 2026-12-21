@@ -13,5 +13,5 @@ Settings: Optimizer.ini in the game's user data folder (created with tested defa
   <SourceDirectories>
     <Directory>Source</Directory>
   </SourceDirectories>
-  <Commit>0000000000000000000000000000000000000000</Commit>
+  <Commit>e38f94ab6054c41683cf8fb5299494634e972ed1</Commit>
 </PluginData>
